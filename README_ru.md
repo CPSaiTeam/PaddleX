@@ -18,3 +18,12 @@ git rebase release/3.7
 ### Отправляем переписанную историю в форк (безопасный force-push)
 
 git push --force-with-lease origin custom-fixes
+
+### Важный нюанс при сборке из форка
+
+В setup.py у PaddleX включена автоматическая генерация версии из Git (use_scm_version=True). 
+Описывать tag так: 
+'''bash
+    git tag v3.7.1.dev1
+    git push origin v3.7.1.dev1
+'''
